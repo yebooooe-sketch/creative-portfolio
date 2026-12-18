@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../data/projects.js';
+---
+<BaseLayout title="Yebo — Creative Portfolio" description="Independent creative designer exploring identity, digital experiences, and visual stories.">
+  <section class="hero wrap">
+    <span class="eyebrow">Independent creative portfolio · Indonesia</span>
+    <h1>Ideas into<br /><em>visual</em> stories<span style="color:#9a82c9">.</span></h1>
+    <div class="hero-bottom">
+      <p>I’m a creative designer shaping thoughtful identities and digital experiences through curiosity, clarity, and a little bit of play.</p>
+      <span class="scroll-note">Scroll to explore ↓</span>
+    </div>
+  </section>
+  <section class="wrap" id="selected-works">
+    <div class="section-head"><h2>Selected works</h2><span>2024 — 2025</span></div>
+    <div class="project-grid">
+      {projects.map((project) => <a class="project-card" href={`/works/${project.slug}`}>
+        <div class:list={['project-art', project.color]}>
+          {project.cover && <img src={project.cover} alt={project.title} onerror="this.style.display='none'" />}
+          <span class="art-shape">{project.number}</span>
+        </div>
+        <div class="project-info"><div><h3>{project.title}</h3><p>{project.category}</p></div><span class="project-number">{project.number} ↗</span></div>
+      </a>)}
+    </div>
+    <a class="all-works" href="/works">Explore all works ↗</a>
+  </section>
+  <section class="intro-band">
+    <span class="eyebrow">A little about me</span>
+    <h2>Good design makes you feel something. <em>Great design</em> makes you remember it.</h2>
+    <a class="all-works" href="/about">More about me ↗</a>
+  </section>
+</BaseLayout>
