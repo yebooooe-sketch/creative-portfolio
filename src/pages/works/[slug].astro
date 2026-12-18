@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects, getProject } from '../../data/projects.js';
+export function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
+const { project } = Astro.props;
+---
+<BaseLayout title={`${project.title} — Yebo Portfolio`} description={project.description}>
+  <article class="wrap">
+    <header class="detail-hero">
+      <span class="eyebrow">{project.number} / {project.category} / {project.year}</span>
+      <h1>{project.title}</h1>
+    </header>
+    <div class:list={['detail-cover', project.color]}><span class="art-shape">{project.number}</span></div>
+    <div class="detail-copy">
+      <span class="eyebrow">The story</span>
+      <p>{project.description}</p>
+      <p class="mono">{project.tags.join(' · ')}</p>
+      <a class="all-works" href="/works">← Back to all works</a>
+    </div>
+  </article>
+</BaseLayout>
