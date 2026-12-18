@@ -1,20 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects, getProject } from '../../data/projects.js';
-export function getStaticPaths() { return projects.map((project) => ({ params: { slug: project.slug }, props: { project } })); }
-const { project } = Astro.props;
+import { getProject } from '../../data/projects.js';
+export const prerender = false;
+const project = getProject(Astro.params.slug);
+if (!project) Astro.response.status = 404;
+const page = project ?? {
+  number: '—',
+  title: 'Project not found',
+  category: 'Portfolio',
+  year: '',
+  description: 'This project could not be found.',
+  color: 'lavender',
+  tags: [],
+};
 ---
-<BaseLayout title={`${project.title} — Yebo Portfolio`} description={project.description}>
+<BaseLayout title={`${page.title} — Yebo Portfolio`} description={page.description}>
   <article class="wrap">
     <header class="detail-hero">
-      <span class="eyebrow">{project.number} / {project.category} / {project.year}</span>
-      <h1>{project.title}</h1>
+      <span class="eyebrow">{page.number} / {page.category} / {page.year}</span>
+      <h1>{page.title}</h1>
     </header>
-    <div class:list={['detail-cover', project.color]}><span class="art-shape">{project.number}</span></div>
+    <div class:list={['detail-cover', page.color]}><span class="art-shape">{page.number}</span></div>
     <div class="detail-copy">
       <span class="eyebrow">The story</span>
-      <p>{project.description}</p>
-      <p class="mono">{project.tags.join(' · ')}</p>
+      <p>{page.description}</p>
+      <p class="mono">{page.tags.join(' · ')}</p>
       <a class="all-works" href="/works">← Back to all works</a>
     </div>
   </article>
