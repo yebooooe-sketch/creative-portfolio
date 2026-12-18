@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects.js';
+---
+<BaseLayout title="Works — Yebo Portfolio">
+  <section class="wrap text-page">
+    <span class="eyebrow">A collection of experiments & collaborations</span>
+    <h1>Selected<br /><em style="font-family:Georgia,serif;color:#9a82c9">works.</em></h1>
+    <p>A selection of visual identities, digital experiences, and creative explorations. More stories are always in progress.</p>
+  </section>
+  <section class="wrap">
+    <div class="section-head"><h2>All projects</h2><span>{projects.length} projects</span></div>
+    <div class="project-grid">
+      {projects.map((project) => <a class="project-card" href={`/works/${project.slug}`}>
+        <div class:list={['project-art', project.color]}><span class="art-shape">{project.number}</span></div>
+        <div class="project-info"><div><h3>{project.title}</h3><p>{project.category}</p></div><span class="project-number">{project.number} ↗</span></div>
+      </a>)}
+    </div>
+  </section>
+</BaseLayout>
