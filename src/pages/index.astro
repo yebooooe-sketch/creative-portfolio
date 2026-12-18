@@ -16,7 +16,6 @@ import { projects } from '../data/projects.js';
     <div class="project-grid">
       {projects.map((project) => <a class="project-card" href={`/works/${project.slug}`}>
         <div class:list={['project-art', project.color]}>
-          {project.cover && <img src={project.cover} alt={project.title} onerror="this.style.display='none'" />}
           <span class="art-shape">{project.number}</span>
         </div>
         <div class="project-info"><div><h3>{project.title}</h3><p>{project.category}</p></div><span class="project-number">{project.number} ↗</span></div>
